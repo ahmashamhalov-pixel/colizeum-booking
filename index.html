@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="COLIZEUM — бронирование игровых компьютеров онлайн.">
+  <title>COLIZEUM — бронирование игровых ПК</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#home"><span class="logo-mark">C</span> COLIZEUM<span class="logo-dot">.</span></a>
+    <nav class="nav" id="nav">
+      <a href="#home">Главная</a><a href="#booking">Бронирование</a><a href="#zones">Зоны</a><a href="#features">Преимущества</a><a href="#contacts">Контакты</a>
+    </nav>
+    <button class="header-btn" onclick="document.querySelector('#booking').scrollIntoView({behavior:'smooth'})">Забронировать</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> ИГРОВОЕ ПРОСТРАНСТВО НОВОГО УРОВНЯ</div>
+        <h1>ТВОЯ ИГРА.<br><span>ТВОИ ПРАВИЛА.</span></h1>
+        <p class="hero-text">Выбирай компьютер, бронируй удобное время и приходи побеждать. Твоё игровое место уже ждёт.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#booking">Забронировать ПК <span>↗</span></a>
+          <a class="btn btn-ghost" href="#zones">Посмотреть зоны</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>24/7</strong><small>Работаем для тебя</small></div>
+          <div><strong>40+</strong><small>Игровых мест</small></div>
+          <div><strong>RTX</strong><small>Мощное железо</small></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Игровой компьютер">
+        <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+        <div class="pc-case"><div class="pc-glass"><div class="fan fan-one"></div><div class="fan fan-two"></div><div class="fan fan-three"></div></div><div class="pc-front"></div></div>
+        <div class="floating-tag tag-top">RTX READY</div><div class="floating-tag tag-bottom">PLAY WITHOUT LIMITS</div>
+      </div>
+      <a class="scroll-hint" href="#booking">ЛИСТАЙ ВНИЗ <span>↓</span></a>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="section-heading">
+        <div><div class="eyebrow">ОНЛАЙН-БРОНИРОВАНИЕ</div><h2>Выбери своё <span>место</span></h2></div>
+        <p>Посмотри, какие компьютеры свободны, выбери время и оформи бронь за пару минут.</p>
+      </div>
+      <div class="booking-layout">
+        <div class="pc-panel">
+          <div class="panel-top"><div><h3>Игровые компьютеры</h3><span class="muted">Демонстрационная доступность мест</span></div><div class="legend"><span><i class="available"></i> Свободен</span><span><i class="occupied"></i> Занят</span></div></div>
+          <div class="filters">
+            <button class="filter active" data-filter="all">Все места</button><button class="filter" data-filter="available">Свободные</button><button class="filter" data-filter="occupied">Занятые</button>
+          </div>
+          <div class="pc-grid" id="pcGrid"></div>
+        </div>
+        <aside class="booking-card">
+          <div class="booking-card-title"><span class="mini-icon">⌁</span><div><h3>Твоя бронь</h3><p>Заполни данные для бронирования</p></div></div>
+          <form id="bookingForm">
+            <label for="selectedPc">Выбранный компьютер</label><input id="selectedPc" readonly placeholder="Сначала выбери ПК">
+            <div class="form-row"><div><label for="bookingDate">Дата</label><input id="bookingDate" type="date" required></div><div><label for="duration">Длительность</label><select id="duration"><option value="1">1 час</option><option value="2">2 часа</option><option value="3">3 часа</option><option value="4">4 часа</option><option value="5">5 часов</option></select></div></div>
+            <label for="startTime">Время начала</label><select id="startTime"><option value="12:00">12:00</option><option value="14:00">14:00</option><option value="16:00">16:00</option><option value="18:00">18:00</option><option value="20:00">20:00</option><option value="22:00">22:00</option></select>
+            <label for="customerName">Твоё имя</label><input id="customerName" type="text" placeholder="Например, Ахмед" required minlength="2">
+            <label for="customerPhone">Номер телефона</label><input id="customerPhone" type="tel" placeholder="+7 (___) ___-__-__" required>
+            <div class="price-line"><span>Стоимость</span><strong id="totalPrice">—</strong></div>
+            <button class="btn btn-primary submit-btn" type="submit">Подтвердить бронь <span>↗</span></button>
+            <p class="form-note">Учебная демонстрация. Реальная оплата не производится.</p>
+          </form>
+        </aside>
+      </div>
+      <div class="success-message" id="successMessage" role="status"></div>
+      <div class="my-bookings">
+        <div class="my-bookings-head"><div><div class="eyebrow">ТВОИ ЗАПИСИ</div><h3>Мои бронирования</h3></div><button class="text-btn" id="clearBookings">Очистить историю</button></div>
+        <div id="bookingList" class="booking-list"><p class="muted empty-state">Пока бронирований нет. Выбери свободный компьютер выше.</p></div>
+      </div>
+    </section>
+
+    <section class="section zones-section" id="zones">
+      <div class="section-heading"><div><div class="eyebrow">ИГРОВЫЕ ПРОСТРАНСТВА</div><h2>Выбирай свою <span>зону</span></h2></div><p>Для спокойной игры, командных каток или максимального комфорта.</p></div>
+      <div class="zone-grid">
+        <article class="zone-card zone-standard"><div class="zone-number">01 / STANDARD</div><div class="zone-content"><h3>Standard</h3><p>Комфортные игровые места для ежедневных побед.</p><strong>от 150 ₽ <small>/ час</small></strong></div></article>
+        <article class="zone-card zone-pro"><div class="zone-number">02 / PRO</div><div class="zone-content"><h3>Pro Zone</h3><p>Мощные ПК и периферия для тех, кто играет серьёзно.</p><strong>от 200 ₽ <small>/ час</small></strong></div></article>
+        <article class="zone-card zone-vip"><div class="zone-number">03 / VIP</div><div class="zone-content"><h3>VIP Room</h3><p>Больше пространства и приватная атмосфера для компании.</p><strong>от 300 ₽ <small>/ час</small></strong></div></article>
+      </div>
+    </section>
+
+    <section class="section features-section" id="features">
+      <div class="section-heading"><div><div class="eyebrow">ПОЧЕМУ COLIZEUM</div><h2>Больше, чем <span>просто игра</span></h2></div><p>Мы продумали детали, чтобы ты мог сосредоточиться на главном — игре.</p></div>
+      <div class="features-grid">
+        <article class="feature"><div class="feature-icon">⚡</div><h3>Высокая мощность</h3><p>Современные игровые компьютеры для плавного геймплея.</p></article>
+        <article class="feature"><div class="feature-icon">◷</div><h3>Бронь онлайн</h3><p>Выбирай свободное место заранее, не трать время на ожидание.</p></article>
+        <article class="feature"><div class="feature-icon">♧</div><h3>Комфорт</h3><p>Удобные кресла, качественная периферия и приятная атмосфера.</p></article>
+        <article class="feature"><div class="feature-icon">♜</div><h3>Играй вместе</h3><p>Собирай друзей и выбирай места рядом друг с другом.</p></article>
+      </div>
+    </section>
+
+    <section class="cta-section section">
+      <div class="cta-box"><div class="eyebrow">ТВОЁ МЕСТО УЖЕ ЖДЁТ</div><h2>Готов к следующей <span>победе?</span></h2><p>Забронируй компьютер заранее — и приходи прямо к началу своей игры.</p><a class="btn btn-primary" href="#booking">Выбрать компьютер <span>↗</span></a><div class="cta-symbol">C</div></div>
+    </section>
+
+    <section class="section contacts-section" id="contacts">
+      <div class="section-heading"><div><div class="eyebrow">МЫ НА СВЯЗИ</div><h2>До встречи в <span>COLIZEUM</span></h2></div><p>Здесь указаны демонстрационные контактные данные — замени их на реальные при необходимости.</p></div>
+      <div class="contacts-grid"><div class="contact-card"><span>⌖</span><small>АДРЕС</small><strong>Укажи адрес своего клуба</strong></div><div class="contact-card"><span>☎</span><small>ТЕЛЕФОН</small><strong>+7 (900) 000-00-00</strong></div><div class="contact-card"><span>◷</span><small>ГРАФИК РАБОТЫ</small><strong>Ежедневно, круглосуточно</strong></div></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="logo" href="#home"><span class="logo-mark">C</span> COLIZEUM<span class="logo-dot">.</span></a><p>© 2026 COLIZEUM. Учебный проект по HTML, CSS и JavaScript.</p><a href="#home">Наверх ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
